@@ -35,6 +35,28 @@ h1 {
   font-family: "Poppins", sans-serif;
 }
 
+.not-found,
+.error {
+  margin-top: 5rem;
+  text-align: center;
+}
+
+.not-found h1,
+.error h1 {
+  font-size: 3rem;
+  margin: 0px;
+  font-weight: 900;
+  color: #262626;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #f9572a, #ffc905);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: "Montserrat", sans-serif;
+  background-size: cover;
+  background-position: center;
+}
+
 p {
   font-size: 1.5rem;
 }
@@ -43,11 +65,14 @@ p a {
   color: #f4c33d;
   text-decoration: none;
   padding-bottom: 0.05rem;
+  padding-inline: 2px;
   border-bottom: 2px solid #f4c33d;
+  transition: all 0.4s;
 }
 
 p a:hover,
 p a:active {
-  color: #bd3df4;
-  border-color: #bd3df4;
+  color: #b32b2b;
+  border-color: #b32b2b;
+  text-shadow: 0 0px 18px #f3c878;
 }
