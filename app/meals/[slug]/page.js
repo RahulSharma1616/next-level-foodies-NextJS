@@ -1,10 +1,16 @@
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { getMeal } from "@/lib/meals";
+
 import classes from "./page.module.css";
 
 export default async function MealsDeatailsPage({ params }) {
   const { slug } = await params;
   const meal = await getMeal(slug);
+
+  if (!meal) {
+    return notFound();
+  }
 
   meal.instructions = meal.instructions.replace(/\n/g, "<br />");
 
