@@ -1,8 +1,23 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import xss from "xss";
 import { getMeal } from "@/lib/meals";
 
 import classes from "./page.module.css";
+
+export async function generateMetadata({ params }) {
+  const meal = await getMeal((await params).slug);
+
+  if (!meal) {
+    return notFound();
+  }
+
+  return {
+    title: meal.title,
+    description: meal.summary
+  };
+
+}
 
 export default async function MealsDeatailsPage({ params }) {
   const { slug } = await params;
@@ -31,8 +46,9 @@ export default async function MealsDeatailsPage({ params }) {
       <main>
         <p
           className={classes.instructions}
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: <>
           dangerouslySetInnerHTML={{
-            __html: meal.instructions,
+            __html: xss(meal.instructions),
           }}
         ></p>
       </main>

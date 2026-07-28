@@ -1,8 +1,15 @@
+"use client";
+import { useActionState } from "react";
+
 import ImagePicker from "@/components/meals/image-picker";
+// import MealsFormSubmitButton from "@/components/meals/meals-form-submit-button";
 import { shareMeal } from "@/lib/action";
+
 import classes from "./page.module.css";
 
 export default function ShareMealPage() {
+  const [state, formAction, isPending] = useActionState(shareMeal, { message: null });
+
   return (
     <>
       <header className={classes.header}>
@@ -12,20 +19,20 @@ export default function ShareMealPage() {
         <p>Or any other meal you feel needs sharing!</p>
       </header>
       <main className={classes.main}>
-        <form className={classes.form} action={shareMeal}>
+        <form className={classes.form} action={formAction}>
           <div className={classes.row}>
             <p>
               <label htmlFor="name">Your name</label>
-              <input type="text" id="name" name="name" required />
+              <input autoComplete="name" type="text" id="name" name="name" required />
             </p>
             <p>
               <label htmlFor="email">Your email</label>
-              <input type="email" id="email" name="email" required />
+              <input autoComplete="email" type="email" id="email" name="email" required />
             </p>
           </div>
           <p>
             <label htmlFor="title">Title</label>
-            <input type="text" id="title" name="title" required />
+            <input autoComplete="off" type="text" id="title" name="title" required />
           </p>
           <p>
             <label htmlFor="summary">Short Summary</label>
@@ -35,6 +42,7 @@ export default function ShareMealPage() {
               id="summary"
               name="summary"
               required
+              autoComplete="off"
             />
           </p>
           <p>
@@ -44,11 +52,15 @@ export default function ShareMealPage() {
               name="instructions"
               rows="10"
               required
+              autoComplete="off"
             ></textarea>
           </p>
-          <ImagePicker label={"Your image"} name={"image"} />
+          <ImagePicker label={"Your image"} name={"image"} resetTrigger={state.message} />
+          {state.message && <p></p>}
           <p className={classes.actions}>
-            <button type="submit">Share Meal</button>
+            <button type="submit" disabled={isPending}>
+              {isPending ? "Submitting..." : "Share Meal"}
+            </button>
           </p>
         </form>
       </main>

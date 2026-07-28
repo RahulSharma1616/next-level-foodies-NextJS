@@ -1,11 +1,21 @@
 "use client";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import classes from "./image-picker.module.css";
 
-export default function ImagePicker({ label, name }) {
+export default function ImagePicker({ label, name, resetTrigger }) {
   const [pickedImage, setPickedImage] = useState();
   const imageInput = useRef();
+
+  useEffect( ()=> {
+    if(resetTrigger) {
+      setPickedImage(null);
+
+      if(imageInput.current) {
+        imageInput.current.value = null;
+      }
+    }
+  }, [resetTrigger])
 
   function handlePickClick() {
     imageInput.current.click();

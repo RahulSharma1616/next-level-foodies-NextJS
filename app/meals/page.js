@@ -7,6 +7,12 @@ import MealsLoader from "./loading.js";
 
 import classes from "./page.module.css";
 
+//static metadata
+export const metadata = {
+  title: "All Meals",
+  description: "Browse the Delicious meals shared by our vibrant community.",
+};
+
 // Outsource the async data fetching function
 async function Meals() {
   const meals = await getMeals();
@@ -14,7 +20,7 @@ async function Meals() {
   return <MealsGrid meals={meals} />;
 }
 
-export default function MealsPage() {
+export default async function MealsPage() {
   return (
     <>
       <header className={classes.header}>
@@ -34,6 +40,7 @@ export default function MealsPage() {
           <Meals />
         </Suspense>
       </main>
+
     </>
   );
 }
